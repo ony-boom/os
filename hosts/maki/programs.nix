@@ -1,6 +1,7 @@
 {pkgs, ...}: {
   environment.systemPackages = with pkgs; [
     feishin
+    nicotine-plus
     jetbrains-toolbox
     gimp
     glab
