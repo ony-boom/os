@@ -14,13 +14,11 @@
     curl
     ffmpeg
     p7zip
-    peazip
 
     # thumbnail things
     imagemagick
     ffmpegthumbnailer
 
-    glow
     bottom
 
     gnumake # make
@@ -33,32 +31,35 @@
     gnome-disk-utility
     refine
 
-    # Plain Chrome here; NVIDIA hosts patch it to force the X11/XWayland
-    # backend via an overlay in modules/hardware/nvidia.nix (works around
-    # broken VA-API decode under Chrome's native Wayland path).
-    google-chrome
-
     ghostty
 
     pavucontrol
 
-    vlc
-    spotify
-    discord
-
-    trayscale
-    vicinae
     wl-clipboard
 
     playerctl
 
     agenix
 
-    vscode
-
-    bruno
-
     android-tools
+  ];
+
+  # User apps, from nixos-unstable.
+  users.users.ony.packages = with pkgs.unstable; [
+    # Plain Chrome here; NVIDIA hosts patch it to force the X11/XWayland
+    # backend via an overlay in modules/hardware/nvidia.nix (works around
+    # broken VA-API decode under Chrome's native Wayland path).
+    google-chrome
+
+    glow
+    peazip
+    vlc
+    spotify
+    discord
+    trayscale
+    vicinae
+    vscode
+    bruno
   ];
 
   # ponytail: on-demand, kept out of systemPackages. Every path in the system

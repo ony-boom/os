@@ -1,5 +1,5 @@
 {pkgs, ...}: {
-  environment.systemPackages = with pkgs; [
+  users.users.ony.packages = with pkgs.unstable; [
     feishin
     nicotine-plus
     jetbrains-toolbox

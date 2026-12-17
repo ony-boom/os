@@ -1,4 +1,4 @@
-.PHONY: link-dotfiles rebuild rebuild-remote all
+.PHONY: link-dotfiles diff-dotfiles update-apps update-system rebuild rebuild-remote all
 
 # Public IP, not the ts.net name: Tailscale SSH intercepts port 22 on the
 # tailnet and demands periodic browser re-auth, which breaks non-interactive
@@ -19,6 +19,16 @@ link-dotfiles:
 # Preview what link-dotfiles would change.
 diff-dotfiles:
 	chezmoi diff --source $(CURDIR)/dotfiles --destination ~
+
+# Apps (nixos-unstable) and the system base (NixOS stable) are locked separately
+# so they can be updated on different schedules. Stable also gets rebuilt from
+# glibc up about monthly, so running both every time saves nothing: update apps
+# often, the system when you want its security fixes. Follow with `make rebuild`.
+update-apps:
+	nix flake update nixpkgs-unstable neovim-nightly vicinae hunk
+
+update-system:
+	nix flake update nixpkgs dms silentSDDM agenix
 
 # Build locally on maki (default). With the cache fix in place, prebuilt deps
 # are substituted from the caches instead of compiled.

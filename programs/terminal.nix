@@ -1,5 +1,10 @@
 {pkgs, ...}: {
   environment.systemPackages = with pkgs; [
+    openssl # some apps depends on it
+    zsh-vi-mode
+  ];
+
+  users.users.ony.packages = with pkgs.unstable; [
     atuin
     eza # ls but wit icons
     starship # prompt
@@ -8,7 +13,6 @@
 
     gh # github cli tool
 
-    openssl # some apps depends on it
     # yazi
     superfile
 
@@ -18,7 +22,6 @@
     fd
     killport
 
-    zsh-vi-mode
     lazydocker
 
     rtk

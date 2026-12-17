@@ -3,7 +3,7 @@
   inputs,
   ...
 }: let
-  lsp = with pkgs; [
+  lsp = with pkgs.unstable; [
     gotools
     gopls
 
@@ -24,19 +24,19 @@
     python313Packages.python-lsp-server
   ];
 
-  formatter = with pkgs; [
+  formatter = with pkgs.unstable; [
     gofumpt
     stylua
     alejandra
     prettierd
   ];
 in {
-  environment.systemPackages = with pkgs;
-    [
-      gcc
-      tree-sitter
-    ]
-    ++ lsp ++ formatter;
+  environment.systemPackages = with pkgs; [
+    gcc
+    tree-sitter
+  ];
+
+  users.users.ony.packages = lsp ++ formatter;
 
   programs.neovim = {
     enable = true;

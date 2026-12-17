@@ -1,6 +1,9 @@
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    # System base. Bump the branch name at each NixOS release.
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    # User apps only, exposed as `pkgs.unstable`.
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     neovim-nightly.url = "github:nix-community/neovim-nightly-overlay";
 
@@ -17,7 +20,7 @@
 
     hunk = {
       url = "github:modem-dev/hunk";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
   };
 
@@ -45,6 +48,10 @@
         nixpkgs.overlays = [
           inputs.agenix.overlays.default
           (_: _: {
+            unstable = import inputs.nixpkgs-unstable {
+              inherit system;
+              config.allowUnfree = true;
+            };
             hunk = inputs.hunk.packages."${system}".hunk;
           })
         ];

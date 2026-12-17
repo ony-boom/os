@@ -1,16 +1,24 @@
 # Opt-in NVIDIA GPU module. Hosts with an NVIDIA card import this from their
 # hosts/<name>/default.nix; hosts on Intel/AMD simply don't.
-{pkgs, ...}: {
+{
+  lib,
+  pkgs,
+  ...
+}: {
   # NVIDIA's VA-API/NVDEC decode is broken under Chrome's native Wayland
   # backend (vaEndPicture "internal decoding error" -> CPU-bound software
   # decode on 1080p+ video). Forcing the X11/XWayland path restores working
   # GPU decode. Applied as an overlay so the shared package list stays generic
   # and non-NVIDIA hosts get a stock Chrome.
-  nixpkgs.overlays = [
+  # mkAfter: must run after the flake overlay that defines `unstable`, which
+  # would otherwise silently replace this patched set.
+  nixpkgs.overlays = lib.mkAfter [
     (_: prev: {
-      google-chrome = prev.google-chrome.override {
-        commandLineArgs = ["--ozone-platform=x11"];
-      };
+      unstable = prev.unstable.extend (_: uprev: {
+        google-chrome = uprev.google-chrome.override {
+          commandLineArgs = ["--ozone-platform=x11"];
+        };
+      });
     })
   ];
 
