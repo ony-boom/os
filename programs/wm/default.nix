@@ -9,6 +9,20 @@
     withUWSM = true;
   };
 
+  # xdg-desktop-portal-hyprland has no RemoteDesktop interface, which RustDesk
+  # needs to be controlled under Wayland ("No such interface
+  # org.freedesktop.portal.RemoteDesktop"). luminous provides it. A remote
+  # desktop session picks its screen through the same backend, so ScreenCast
+  # has to move to luminous as well; everything else stays on hyprland/gtk.
+  xdg.portal = {
+    extraPortals = [pkgs.xdg-desktop-portal-luminous];
+    config.hyprland = {
+      default = ["hyprland" "gtk"];
+      "org.freedesktop.impl.portal.RemoteDesktop" = ["luminous"];
+      "org.freedesktop.impl.portal.ScreenCast" = ["luminous"];
+    };
+  };
+
   environment.systemPackages = with pkgs; [
     libnotify
 
