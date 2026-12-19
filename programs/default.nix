@@ -60,6 +60,7 @@
     vicinae
     vscode
     bruno
+    rustdesk-flutter # remote control
   ];
 
   # ponytail: on-demand, kept out of systemPackages. Every path in the system
