@@ -22,6 +22,12 @@
       url = "github:modem-dev/hunk";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
+
+    # Unofficial repackaging of Anthropic's Claude Desktop .deb.
+    claude-desktop = {
+      url = "github:aaddrick/claude-desktop-debian";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
   };
 
   nixConfig = {
@@ -53,6 +59,8 @@
               config.allowUnfree = true;
             };
             hunk = inputs.hunk.packages."${system}".hunk;
+            # FHS variant so MCP servers (npx, uvx, ...) run unpatched.
+            claude-desktop = inputs.claude-desktop.packages."${system}".claude-desktop-fhs;
           })
         ];
       }

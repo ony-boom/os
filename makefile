@@ -25,7 +25,7 @@ diff-dotfiles:
 # glibc up about monthly, so running both every time saves nothing: update apps
 # often, the system when you want its security fixes. Follow with `make rebuild`.
 update-apps:
-	nix flake update nixpkgs-unstable neovim-nightly vicinae hunk
+	nix flake update nixpkgs-unstable neovim-nightly vicinae hunk claude-desktop
 
 update-system:
 	nix flake update nixpkgs dms silentSDDM agenix

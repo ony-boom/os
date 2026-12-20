@@ -61,6 +61,8 @@
     vscode
     bruno
     rustdesk-flutter # remote control
+  ] ++ [
+    pkgs.claude-desktop # flake input, see the overlay in flake.nix
   ];
 
   # ponytail: on-demand, kept out of systemPackages. Every path in the system
